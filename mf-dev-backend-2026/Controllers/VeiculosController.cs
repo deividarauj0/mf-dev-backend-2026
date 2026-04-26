@@ -1,4 +1,5 @@
 ﻿using mf_dev_backend_2026.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
@@ -6,6 +7,7 @@ using Microsoft.Identity.Client;
 
 namespace mf_dev_backend_2026.Controllers
 {
+    [Authorize]
     public class VeiculosController : Controller
     {
         private readonly AppDbContext _context;
@@ -79,7 +81,6 @@ namespace mf_dev_backend_2026.Controllers
 
             return View(dados);
         }
-
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)

@@ -31,7 +31,7 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                <a asp-action="Relátorio" asp-route-id="@item.Id">@item.Nome</a>
+                <a asp-action="Relatorio" asp-route-id="@item.Id">@item.Nome</a>
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Placa)
